@@ -10,7 +10,7 @@ export function editColony(state:Colony,p:Point,tool:Tool):{state:Colony;notice:
   if(existing) {
     if(tool==='prune') {
       if(existing.id===0)return {state,notice:'接种点需要保留。'};
-      return {state:{...state,selected:0,nodes:state.nodes.filter(n=>n.id!==existing.id),budget:{...state.budget,lost:state.budget.lost+existing.stock}},notice:`已放弃 ${coordinate(existing)}，内部存粮未回收。`};
+      return {state:{...state,selected:0,nodes:state.nodes.filter(n=>n.id!==existing.id),pumps:state.pumps.filter(p=>p.node!==existing.id),closedEdges:state.closedEdges.filter(k=>!k.split('-').includes(String(existing.id))),budget:{...state.budget,lost:state.budget.lost+existing.stock}},notice:`已放弃 ${coordinate(existing)}，内部存粮未回收。`};
     }
     if(tool==='reinforce') {
       if(existing.thick&&existing.health>=1)return {state,notice:'这段菌丝已经加固。'};
